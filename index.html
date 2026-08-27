@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Griha Pravesh — Kandera Family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon: #4C1417;
+    --maroon-deep: #34090C;
+    --marigold: #E8871E;
+    --marigold-light: #F5AC4D;
+    --gold: #D4AF37;
+    --cream: #FBF2DF;
+    --leaf: #3F6B4E;
+    --ink: #2B120F;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Assistant', sans-serif;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
+  }
+
+  a{ color: inherit; }
+  :focus-visible{ outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* ---------- Texture ---------- */
+  .grain{
+    position: fixed; inset:0; pointer-events:none; z-index: 5; opacity: .05; mix-blend-mode: multiply;
+    background-image: radial-gradient(circle, #000 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    min-height: 100svh;
+    background:
+      radial-gradient(ellipse at 50% 18%, rgba(232,135,30,0.35), transparent 55%),
+      linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    padding: 0 5vw 4rem;
+    overflow:hidden;
+    text-align:center;
+  }
+
+  /* garland */
+  .garland{
+    width:100%; height: 70px; position:relative; margin-top: 0; flex-shrink:0;
+  }
+  .garland svg{ width:100%; height:100%; display:block; }
+  .marigold-swing{ transform-origin: top center; animation: sway 4.5s ease-in-out infinite; }
+  .marigold-swing:nth-child(2n){ animation-delay: -1.2s; }
+  .marigold-swing:nth-child(3n){ animation-delay: -2.4s; }
+  @keyframes sway{
+    0%,100%{ transform: rotate(-2.5deg); }
+    50%{ transform: rotate(2.5deg); }
+  }
+
+  .mandala-wrap{
+    position:relative;
+    width:min(62vw, 340px); aspect-ratio:1/1;
+    margin: 2.2rem auto 0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .mandala{
+    position:absolute; inset:0; width:100%; height:100%;
+    animation: spin 90s linear infinite;
+    opacity:.55;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  .aura{
+    position:absolute; inset:8%;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.55), rgba(212,175,55,0) 70%);
+    filter: blur(2px);
+    animation: pulse 3.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform: scale(1); opacity:.75; }
+    50%{ transform: scale(1.08); opacity:1; }
+  }
+
+  .ganesha{ position:relative; width:58%; z-index:2; filter: drop-shadow(0 6px 22px rgba(0,0,0,.45)); }
+
+  .eyebrow{
+    letter-spacing:.35em; text-transform:uppercase; font-size:.68rem;
+    color: var(--gold); margin-top: 1.6rem; opacity:.9;
+  }
+
+  h1.title{
+    font-family:'Yatra One', cursive;
+    font-weight:400;
+    font-size: clamp(2.6rem, 9vw, 4.6rem);
+    color: var(--cream);
+    margin: .35rem 0 .2rem;
+    text-shadow: 0 2px 18px rgba(232,135,30,.35);
+  }
+
+  .subtitle{
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.05rem, 3vw, 1.4rem);
+    color: var(--marigold-light);
+    max-width: 34ch;
+    margin: 0 auto;
+  }
+
+  .invite-line{
+    margin-top: 2.4rem;
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 3.2vw, 1.5rem);
+    color: var(--cream);
+    max-width: 30ch;
+    line-height: 1.5;
+  }
+
+  .family-name{
+    margin-top: 1.1rem;
+    font-family:'Yatra One', cursive;
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    color: var(--gold);
+  }
+
+  .scroll-cue{
+    margin-top: 2.6rem;
+    display:flex; flex-direction:column; align-items:center; gap:.4rem;
+    color: var(--marigold-light); font-size:.75rem; letter-spacing:.2em; text-transform:uppercase;
+  }
+  .scroll-cue svg{ animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(6px);} }
+
+  /* ---------- SHLOKA ---------- */
+  .shloka-section{
+    background: var(--cream);
+    padding: 4.5rem 6vw 3.5rem;
+    text-align:center;
+    position:relative;
+  }
+  .diya-row{ display:flex; justify-content:center; align-items:center; gap:1.2rem; margin-bottom:1.6rem; }
+  .diya-row svg{ width:34px; height:auto; }
+  .flame{ transform-origin: bottom center; animation: flicker 1.6s ease-in-out infinite; }
+  @keyframes flicker{
+    0%,100%{ transform: scaleY(1) scaleX(1) rotate(0deg); }
+    30%{ transform: scaleY(1.12) scaleX(.94) rotate(-2deg); }
+    60%{ transform: scaleY(.94) scaleX(1.05) rotate(2deg); }
+  }
+
+  .shloka{
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(1.25rem, 3vw, 1.7rem);
+    font-style: italic;
+    color: var(--maroon);
+    max-width: 40ch;
+    margin: 0 auto;
+    line-height:1.75;
+  }
+  .shloka-translation{
+    margin-top: 1rem;
+    font-size:.92rem;
+    color:#7a5548;
+    letter-spacing:.02em;
+  }
+
+  .divider{
+    width:70px; height:3px; margin:2.2rem auto 0; border-radius:3px;
+    background: linear-gradient(90deg, transparent, var(--marigold), transparent);
+  }
+
+  /* ---------- DETAILS ---------- */
+  .details-section{
+    background: var(--maroon-deep);
+    padding: 4.5rem 6vw 5rem;
+    position:relative;
+  }
+  .details-section::before{
+    content:"";
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,175,55,.12), transparent 60%);
+    pointer-events:none;
+  }
+
+  .section-heading{
+    text-align:center;
+    font-family:'Yatra One', cursive;
+    color: var(--gold);
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    margin-bottom: 2.6rem;
+    position:relative;
+  }
+
+  .card{
+    max-width: 480px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(251,242,223,.06), rgba(251,242,223,.02));
+    border: 1px solid rgba(212,175,55,.35);
+    border-radius: 18px;
+    padding: 2.2rem 1.8rem;
+    position:relative;
+  }
+  .card::before, .card::after{
+    content:"❋";
+    position:absolute; color: var(--gold); font-size:1.1rem; opacity:.7;
+  }
+  .card::before{ top:10px; left:14px; }
+  .card::after{ bottom:10px; right:14px; }
+
+  .detail-row{
+    display:flex; gap: 1rem; padding: .95rem 0;
+    border-bottom: 1px solid rgba(212,175,55,.18);
+    align-items:flex-start;
+  }
+  .detail-row:last-child{ border-bottom:none; }
+  .detail-icon{ flex:0 0 26px; margin-top: .15rem; color: var(--marigold); }
+  .detail-icon svg{ width:22px; height:22px; }
+  .detail-label{
+    font-size:.7rem; letter-spacing:.16em; text-transform:uppercase;
+    color: var(--marigold-light); margin-bottom:.2rem;
+  }
+  .detail-value{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 1.18rem; color: var(--cream); line-height:1.4;
+  }
+  .detail-value b{ color: var(--gold); font-weight:600; }
+  .edit-note{
+    display:block; font-family:'Assistant',sans-serif; font-size:.68rem; color: rgba(251,242,223,.45); margin-top:.3rem; letter-spacing:.02em;
+  }
+
+  .map-btn{
+    display:inline-flex; align-items:center; gap:.5rem;
+    margin-top: 1.8rem; width:100%; justify-content:center;
+    padding: .85rem 1.4rem;
+    background: var(--marigold);
+    color: var(--maroon-deep);
+    font-weight:700; text-decoration:none;
+    border-radius: 999px;
+    font-size:.95rem;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .map-btn:hover{ background: var(--gold); transform: translateY(-2px); }
+  .map-btn svg{ width:18px; height:18px; }
+
+  /* ---------- RSVP ---------- */
+  .rsvp-section{
+    background: var(--cream);
+    padding: 4.5rem 6vw 5rem;
+    text-align:center;
+  }
+  .rsvp-text{
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 3vw, 1.35rem);
+    max-width: 34ch; margin: 0 auto 2rem; color: var(--maroon); line-height:1.6;
+  }
+  .rsvp-actions{ display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
+  .btn{
+    display:inline-flex; align-items:center; gap:.55rem;
+    padding: .85rem 1.6rem; border-radius: 999px;
+    font-weight:600; text-decoration:none; font-size:.95rem;
+    border: 2px solid var(--maroon);
+    transition: all .2s ease;
+  }
+  .btn svg{ width:17px; height:17px; }
+  .btn.solid{ background: var(--maroon); color: var(--cream); }
+  .btn.solid:hover{ background: var(--maroon-deep); }
+  .btn.ghost{ background: transparent; color: var(--maroon); }
+  .btn.ghost:hover{ background: var(--maroon); color: var(--cream); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--maroon-deep);
+    color: rgba(251,242,223,.55);
+    text-align:center;
+    padding: 2.6rem 6vw 2.2rem;
+    font-size:.8rem;
+    letter-spacing:.04em;
+  }
+  footer .om{ color: var(--gold); font-size:1.3rem; display:block; margin-bottom:.6rem; }
+
+  .leaf-strip{ height: 10px; width:100%;
+    background: repeating-linear-gradient(90deg, var(--leaf) 0 14px, var(--marigold) 14px 28px);
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="garland" aria-hidden="true">
+    <svg viewBox="0 0 800 70" preserveAspectRatio="none">
+      <path d="M0,6 Q400,80 800,6" stroke="#2b6b4a" stroke-width="3" fill="none" opacity=".6"/>
+      <g>
+        <!-- repeated marigold circles along the garland -->
+        <g id="marigolds"></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="eyebrow">Griha Pravesh · House Blessing</div>
+
+  <div class="mandala-wrap">
+    <svg class="mandala" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="#D4AF37" stroke-width="1">
+        <circle cx="100" cy="100" r="95"/>
+        <circle cx="100" cy="100" r="80"/>
+        <g id="petals"></g>
+      </g>
+    </svg>
+    <div class="aura" aria-hidden="true"></div>
+
+    <!-- Original stylised Ganesha silhouette (line-art) -->
+    <svg class="ganesha" viewBox="0 0 200 220" role="img" aria-label="Illustration of Lord Ganesha">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F5AC4D"/>
+          <stop offset="1" stop-color="#D4AF37"/>
+        </linearGradient>
+      </defs>
+      <!-- crown -->
+      <path d="M70 30 L100 4 L130 30 Z" fill="#D4AF37"/>
+      <circle cx="100" cy="10" r="6" fill="#E8871E"/>
+      <!-- ears -->
+      <ellipse cx="46" cy="82" rx="26" ry="34" fill="url(#skin)" opacity=".95"/>
+      <ellipse cx="154" cy="82" rx="26" ry="34" fill="url(#skin)" opacity=".95"/>
+      <!-- head -->
+      <ellipse cx="100" cy="80" rx="46" ry="42" fill="url(#skin)"/>
+      <!-- eyes -->
+      <circle cx="84" cy="76" r="4" fill="#4C1417"/>
+      <circle cx="116" cy="76" r="4" fill="#4C1417"/>
+      <!-- trunk -->
+      <path d="M92 100 Q86 130 104 148 Q116 160 104 172 Q98 178 108 182" fill="none" stroke="url(#skin)" stroke-width="16" stroke-linecap="round"/>
+      <!-- tusk -->
+      <path d="M108 104 L120 116" stroke="#FBF2DF" stroke-width="5" stroke-linecap="round"/>
+      <!-- body -->
+      <path d="M50 150 Q100 110 150 150 Q160 190 100 200 Q40 190 50 150 Z" fill="#A32638"/>
+      <!-- belly -->
+      <ellipse cx="100" cy="165" rx="34" ry="26" fill="url(#skin)" opacity=".9"/>
+      <!-- sash -->
+      <path d="M60 140 Q100 160 140 140" stroke="#D4AF37" stroke-width="6" fill="none"/>
+    </svg>
+  </div>
+
+  <h1 class="title">Griha Pravesh</h1>
+  <p class="subtitle">A new beginning, blessed by Bappa</p>
+
+  <p class="invite-line">
+    With hearts full of gratitude, we invite you to bless our new home
+    and share in a joyous evening of prayers, sweets and togetherness.
+  </p>
+
+  <p class="family-name">— The Kandera Family</p>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- SHLOKA -->
+<section class="shloka-section">
+  <div class="diya-row" aria-hidden="true">
+    <svg viewBox="0 0 40 50"><path class="flame" d="M20 6c4 6 4 10 0 14-4-4-4-8 0-14z" fill="#E8871E"/><path d="M6 30c0-6 6-10 14-10s14 4 14 10-6 8-14 8-14-2-14-8z" fill="#D4AF37"/></svg>
+    <svg viewBox="0 0 40 50"><path class="flame" d="M20 6c4 6 4 10 0 14-4-4-4-8 0-14z" fill="#E8871E"/><path d="M6 30c0-6 6-10 14-10s14 4 14 10-6 8-14 8-14-2-14-8z" fill="#D4AF37"/></svg>
+  </div>
+  <p class="shloka">
+    “Vakratunda Mahakaya, Suryakoti Samaprabha,<br>
+    Nirvighnam Kuru Me Deva, Sarva-Kaaryeshu Sarvada.”
+  </p>
+  <p class="shloka-translation">O Lord of the curved trunk and mighty form, radiant as a million suns —
+    remove all obstacles from our endeavours, always and in all ways.</p>
+  <div class="divider"></div>
+</section>
+
+<!-- DETAILS -->
+<section class="details-section">
+  <h2 class="section-heading">The Celebration</h2>
+  <div class="card">
+
+    <div class="detail-row">
+      <div class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
+      <div>
+        <div class="detail-label">Date &amp; Time</div>
+        <div class="detail-value"><b>Sunday · 30 August 2026</b><br>9:00 AM - Pooja<br>12:00 PM - Lunch gettogether</div>
+        <span class="edit-note">Update to your confirmed date &amp; time</span>
+      </div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div>
+        <div class="detail-label">Our New Home</div>
+        <div class="detail-value"><b>Jasmine G · 1209</b><br>Codename Golden Sunrise, Lodha</div>
+      </div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-8h14l2 8M5 12v8h14v-8M9 21v-6h6v6"/></svg></div>
+      <div>
+        <div class="detail-label">Address</div>
+        <div class="detail-value">Khoni – Taloja Rd, Antarli,<br>Maharashtra 421204</div>
+      </div>
+    </div>
+
+    <a class="map-btn" href="http://bit.ly/44Ky5KU" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      View on Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp-section">
+  <h2 class="section-heading" style="color:var(--maroon);">Kindly Grace Us</h2>
+  <p class="rsvp-text">Your presence is the biggest blessing our new home could ask for.
+    Do let us know if you'll be joining.</p>
+  <div class="rsvp-actions">
+    <a class="btn solid" href="https://wa.me/910000000000?text=Yes%2C%20we%20will%20be%20joining%20for%20the%20Griha%20Pravesh!" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z" opacity=".18"/><path d="M17 14.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.8.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
+      +91 97023 31703 
+    </a>
+    <a class="btn ghost" href="mailto:kandera.family@example.com?subject=Griha%20Pravesh%20RSVP">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      RSVP by Email
+    </a>
+  </div>
+</section>
+
+<div class="leaf-strip" aria-hidden="true"></div>
+<footer>
+  <span class="om">ॐ गं गणपतये नमः</span>
+  With love and gratitude,<br>The Kandera Family
+</footer>
+
+<script>
+  // Build marigold garland circles along the swagged path
+  (function(){
+    const g = document.getElementById('marigolds');
+    const n = 16;
+    for(let i=0;i<n;i++){
+      const t = i/(n-1);
+      const x = t*800;
+      const y = 6 + Math.sin(t*Math.PI)*70; // matches the path's curvature roughly
+      const grp = document.createElementNS('http://www.w3.org/2000/svg','g');
+      grp.setAttribute('class','marigold-swing');
+      grp.setAttribute('transform', `translate(${x},${y})`);
+      const petColors = ['#E8871E','#D4AF37','#3F6B4E'];
+      const color = petColors[i % petColors.length === 2 ? 2 : (i%2)];
+      grp.innerHTML = `<circle r="7" fill="${i%3===2?'#3F6B4E':'#E8871E'}"/><circle r="3" fill="#D4AF37"/>`;
+      g.appendChild(grp);
+    }
+  })();
+
+  // Build mandala petals
+  (function(){
+    const p = document.getElementById('petals');
+    const n = 24;
+    for(let i=0;i<n;i++){
+      const angle = (i/n)*360;
+      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1','100'); line.setAttribute('y1','20');
+      line.setAttribute('x2','100'); line.setAttribute('y2','35');
+      line.setAttribute('transform', `rotate(${angle} 100 100)`);
+      p.appendChild(line);
+    }
+  })();
+</script>
+
+</body>
+</html>
